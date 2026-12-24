@@ -1,10 +1,28 @@
 # Release Notes
 
-## [Unreleased](https://github.com/foxws/laravel-essentials/compare/3.3.0...HEAD)
+## [Unreleased](https://github.com/foxws/laravel-essentials/compare/3.4.0...HEAD)
 
 ### Breaking
 
 - `ForceHttpsScheme` only forces `https` in production, like `ProhibitDestructiveCommands`. Elsewhere, generated links and redirects keep the request's scheme, so an app served over plain HTTP locally no longer links to an `https` address it doesn't answer on. A non-production environment behind HTTPS still gets `https` links when it trusts its proxy's `X-Forwarded-Proto`; otherwise call `URL::forceHttps()` yourself there.
+
+## [3.4.0](https://github.com/foxws/laravel-essentials/compare/3.3.0...3.4.0) - 2026-12-24
+
+- `ModelShouldBeStrict` now reports violations in production instead of throwing, so a missing attribute or lazy-loaded relation no longer gives visitors a 500. Other environments still throw.
+
+**Upgrading:** in production, filling an attribute that isn't fillable no longer stops the request. The attribute is dropped and the violation is reported.
+
+<!-- Release notes generated using configuration in .github/release.yml at 325b9b9d0c201b8343bc17683acf2adf1b2b183e -->
+### What's Changed
+
+#### Other Changes
+
+* Report strict model violations in production instead of throwing by @francoism90 in https://github.com/foxws/laravel-essentials/pull/29
+* Bump shivammathur/setup-php from 2.40.0 to 2.41.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-essentials/pull/28
+* Bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/foxws/laravel-essentials/pull/27
+* Bump stefanzweifel/git-auto-commit-action from 7.2.0 to 7.3.1 by @dependabot\[bot\] in https://github.com/foxws/laravel-essentials/pull/26
+
+**Full Changelog**: https://github.com/foxws/laravel-essentials/compare/3.3.0...3.4.0
 
 ## [3.3.0](https://github.com/foxws/laravel-essentials/compare/3.2.1...3.3.0) - 2026-11-26
 
@@ -176,12 +194,12 @@ This release requires PHP 8.5 or newer. PHP 8.4 is no longer supported, and PHP 
 
 #### Other Changes
 
-* Bump shivammathur/setup-php from 2.37.2 to 2.40.0 by @dependabot[bot] in https://github.com/foxws/laravel-essentials/pull/9
+* Bump shivammathur/setup-php from 2.37.2 to 2.40.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-essentials/pull/9
 * Add CSP presets and nonce middleware, AsDateTime, HasUlid, Enumerable and HasLabels by @francoism90 in https://github.com/foxws/laravel-essentials/pull/12
 
 ### New Contributors
 
-* @dependabot[bot] made their first contribution in https://github.com/foxws/laravel-essentials/pull/9
+* @dependabot\[bot\] made their first contribution in https://github.com/foxws/laravel-essentials/pull/9
 
 **Full Changelog**: https://github.com/foxws/laravel-essentials/compare/1.0.0...1.1.0
 
