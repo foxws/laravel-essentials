@@ -36,7 +36,7 @@ After your app boots, `Foxws\Essentials\Essentials::configure()` looks at every 
 | `ForceRootUrl`                        | Opt-in, outside `local`, with an `app.url` | `URL::useOrigin()` with `app.url`                                                                  |
 | `ForceSecurePassword`                 | Running in production               | `Password::defaults()` with a 12–64 char, mixed-case, numbers, symbols, and "uncompromised" policy |
 | `ImmutableDates`                      | Always                              | `Date::use(CarbonImmutable::class)`                                                                |
-| `ModelShouldBeStrict`                 | Always                              | `Model::shouldBeStrict()`                                                                          |
+| `ModelShouldBeStrict`                 | Always                              | `Model::shouldBeStrict()`; in production, violations are reported instead of thrown                |
 | `ModelUnguard`                        | Opt-in                              | `Model::unguard()`                                                                                 |
 | `PreventStrayRequests`                | Running unit tests                  | `Http::preventStrayRequests()`                                                                     |
 | `ProhibitDestructiveCommands`         | Running in production               | `DB::prohibitDestructiveCommands()`                                                                |
