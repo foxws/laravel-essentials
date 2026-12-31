@@ -13,6 +13,7 @@ use Foxws\Essentials\Configurables\ImmutableDates;
 use Foxws\Essentials\Configurables\ModelShouldBeStrict;
 // use Foxws\Essentials\Configurables\ModelUnguard;
 use Foxws\Essentials\Configurables\PreventStrayRequests;
+// use Foxws\Essentials\Configurables\PreventStraySleeping;
 use Foxws\Essentials\Configurables\ProhibitDestructiveCommands;
 use Foxws\Essentials\Configurables\ResourceWithoutWrapping;
 
@@ -45,10 +46,26 @@ return [
         ModelShouldBeStrict::class,
         // ModelUnguard::class,
         PreventStrayRequests::class,
+        // PreventStraySleeping::class,
         ProhibitDestructiveCommands::class,
         ResourceWithoutWrapping::class,
         // SetTrustedProxies::class,
     ]),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Prefetch Route Entrypoints
+    |--------------------------------------------------------------------------
+    |
+    | The frontend entrypoints whose assets AggressivePrefetching lists in a
+    | cacheable route, e.g. 'resources/js/app.ts', instead of in the HTML of
+    | every page. When empty, the list stays in the HTML.
+    |
+    */
+
+    'prefetch_entrypoints' => [
+        // 'resources/js/app.ts',
+    ],
 
     /*
     |--------------------------------------------------------------------------

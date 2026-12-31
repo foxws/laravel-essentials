@@ -39,6 +39,7 @@ After your app boots, `Foxws\Essentials\Essentials::configure()` looks at every 
 | `ModelShouldBeStrict`                 | Always                              | `Model::shouldBeStrict()`; in production, violations are reported instead of thrown                |
 | `ModelUnguard`                        | Opt-in                              | `Model::unguard()`                                                                                 |
 | `PreventStrayRequests`                | Running unit tests                  | `Http::preventStrayRequests()`                                                                     |
+| `PreventStraySleeping`                | Opt-in, running unit tests          | `Sleep::preventStraySleeping()`                                                                    |
 | `ProhibitDestructiveCommands`         | Running in production               | `DB::prohibitDestructiveCommands()`                                                                |
 | `ResourceWithoutWrapping`             | Always                              | `JsonResource::withoutWrapping()`                                                                  |
 | `SetTrustedProxies`                   | Opt-in, when `essentials.trusted_proxies` is set | `TrustProxies::at(...)`                                                                            |
@@ -57,6 +58,34 @@ php artisan vendor:publish --tag="essentials-config"
     // ...
 ],
 ```
+
+## Catching real sleeps in tests
+
+`FakeSleep` skips every sleep in your tests. `PreventStraySleeping` throws instead when code sleeps without being faked, so you notice it and fake it in that test with `Sleep::fake()`. It's opt-in: use it in place of `FakeSleep`, as nothing is stray while every sleep is faked.
+
+```php
+// config/essentials.php
+'configurables' => [
+    // Foxws\Essentials\Configurables\FakeSleep::class,
+    Foxws\Essentials\Configurables\PreventStraySleeping::class,
+    // ...
+],
+```
+
+Both only see `Illuminate\Support\Sleep`, not PHP's own `sleep()`.
+
+## Moving the prefetch list out of the HTML
+
+`AggressivePrefetching` puts the list of assets to prefetch in the HTML of every full page load. Name your frontend entrypoints to serve that list from a cacheable route instead:
+
+```php
+// config/essentials.php
+'prefetch_entrypoints' => ['resources/js/app.ts'],
+```
+
+The page then fetches the list from `/_vite/prefetch`. Run `php artisan route:cache` again after changing it if you cache your routes. The route's URL is signed, so behind a proxy the app has to [trust it](#trusting-proxies-from-the-environment), and a Content Security Policy has to allow `connect-src 'self'`.
+
+It's a config option instead of a configurable because Laravel registers the route before the configurables run. To change the route's path or name, leave this empty and call `Vite::usePrefetchRoute()` in the `boot()` method of a service provider.
 
 ## Forcing the root URL
 
