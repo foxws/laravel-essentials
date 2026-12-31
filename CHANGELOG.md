@@ -2,6 +2,15 @@
 
 ## [Unreleased](https://github.com/foxws/laravel-essentials/compare/3.4.0...HEAD)
 
+### Added
+
+- `PreventStraySleeping` (opt-in) throws when code sleeps in a test without being faked. Use it in place of `FakeSleep`.
+- `prefetch_entrypoints` serves the list of assets to prefetch from a cacheable route instead of the HTML of every page.
+
+### Changed
+
+- Laravel 13.50 or later is required.
+
 ### Breaking
 
 - `ForceHttpsScheme` only forces `https` in production, like `ProhibitDestructiveCommands`. Elsewhere, generated links and redirects keep the request's scheme, so an app served over plain HTTP locally no longer links to an `https` address it doesn't answer on. A non-production environment behind HTTPS still gets `https` links when it trusts its proxy's `X-Forwarded-Proto`; otherwise call `URL::forceHttps()` yourself there.

@@ -18,8 +18,8 @@
   ],
   "require": {
     "php": "^8.5",
-    "illuminate/database": "^13.0",
-    "illuminate/support": "^13.0"
+    "illuminate/database": "^13.50",
+    "illuminate/support": "^13.50"
   },
   "require-dev": {
     "larastan/larastan": "^3.9",

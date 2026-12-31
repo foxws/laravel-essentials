@@ -40,11 +40,16 @@ Every configurable implements `Foxws\Essentials\Contracts\Configurable` (`enable
 | `ModelShouldBeStrict` | Always | `Model::shouldBeStrict()`; in production, violations are reported instead of thrown |
 | `ModelUnguard` | Opt-in (commented out by default) | `Model::unguard()` |
 | `PreventStrayRequests` | Running unit tests | `Http::preventStrayRequests()` |
+| `PreventStraySleeping` | Opt-in (commented out by default), running unit tests | `Sleep::preventStraySleeping()` |
 | `ProhibitDestructiveCommands` | Running in production | `DB::prohibitDestructiveCommands()` |
 | `ResourceWithoutWrapping` | Always | `JsonResource::withoutWrapping()` |
 | `SetTrustedProxies` | Opt-in (commented out by default), when `essentials.trusted_proxies` (`TRUSTED_PROXIES`) is set | `TrustProxies::at(...)` |
 
 If an app's existing behavior conflicts with one of the "Always" defaults (e.g. it relies on lazy loading or wrapped JSON resources), publish the config and remove that configurable rather than working around it downstream.
+
+`PreventStraySleeping` makes an unfaked `Sleep` throw in tests. Use it in place of `FakeSleep`, not next to it: `FakeSleep` already fakes every sleep.
+
+Set `essentials.prefetch_entrypoints` (e.g. `['resources/js/app.ts']`) to serve the list of `AggressivePrefetching` from the cacheable `/_vite/prefetch` route instead of every page's HTML. It's a config option because Laravel registers that route before the configurables run, so don't call `Vite::usePrefetchRoute()` from a configurable.
 
 `ForceRootUrl` sends every generated link and redirect to `app.url`, as `ForceHttpsScheme` alone leaves the host and port to the request. It's opt-in: add it to a published config once `APP_URL` is right in every non-local environment, and leave it out for an app that serves several hosts or is reached at other addresses. It doesn't cover `request()->url()`, `url()->full()`, pagination links, or the port of domain routes.
 

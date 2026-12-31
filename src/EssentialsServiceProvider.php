@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Foxws\Essentials;
 
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class EssentialsServiceProvider extends ServiceProvider
@@ -28,6 +29,8 @@ class EssentialsServiceProvider extends ServiceProvider
         // $this->loadViewsFrom(__DIR__.'/../resources/views', 'essentials');
 
         // $this->loadTranslationsFrom(__DIR__.'/../lang', 'essentials');
+
+        $this->configurePrefetchRoute();
 
         $this->app->booted(function (): void {
             $this->app->make(Essentials::class)->configure();
@@ -56,5 +59,21 @@ class EssentialsServiceProvider extends ServiceProvider
         // $this->publishesMigrations([
         //     __DIR__.'/../database/migrations' => database_path('migrations'),
         // ], ['essentials', 'essentials-migrations']);
+    }
+
+    /**
+     * Laravel registers the prefetch route once the app has booted, before the configurables run,
+     * so it has to be set here.
+     */
+    protected function configurePrefetchRoute(): void
+    {
+        /** @var string|array<int, string>|null $entrypoints */
+        $entrypoints = config('essentials.prefetch_entrypoints');
+
+        if (blank($entrypoints)) {
+            return;
+        }
+
+        Vite::usePrefetchRoute($entrypoints);
     }
 }
